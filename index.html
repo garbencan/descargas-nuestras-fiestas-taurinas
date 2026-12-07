@@ -10,258 +10,291 @@
   <title>Nuestras Fiestas Taurinas</title>
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f7f4ef;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f5f6f7;
       color: #292929;
     }
-
     header {
-      background: #8e1717;
-      color: white;
+      background: #a71919;
+      color: #fff;
       text-align: center;
-      padding: 28px 20px 40px;
-      border-bottom: 5px solid #d5ad55;
+      padding: 28px 18px 30px;
+      border-bottom: 7px solid #f2c400;
     }
-
-    .logo {
-      width: 105px;
-      height: 105px;
-      margin: 0 auto 12px;
+    header h1 {
+      font-size: clamp(29px, 4vw, 42px);
+      margin: 0 0 12px;
+      font-weight: 800;
     }
-
-    .logo img {
+    header p {
+      font-size: clamp(17px, 2.2vw, 23px);
+      margin: 0;
+      font-weight: 600;
+    }
+    main {
+      max-width: 1120px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+    .download-panel {
+      background: #fff;
+      border-radius: 22px;
+      box-shadow: 0 5px 18px rgba(0,0,0,.09);
+      padding: 34px 30px 28px;
+      margin-bottom: 26px;
+      display: grid;
+      grid-template-columns: minmax(280px, 40%) 1fr;
+      grid-template-areas:
+        "visual description"
+        "version version"
+        "date date"
+        "button button"
+        "compat compat";
+      align-items: center;
+      column-gap: 28px;
+    }
+    .visual {
+      grid-area: visual;
+      min-height: 250px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border-right: 2px solid #e5e5e5;
+      padding: 8px 24px 8px 4px;
+    }
+    .description { grid-area: description; }
+    .description h2 {
+      margin: 0 0 18px;
+      color: #a71919;
+      font-size: clamp(26px, 3.2vw, 38px);
+      line-height: 1.12;
+      font-weight: 800;
+    }
+    .description p {
+      margin: 0;
+      font-size: clamp(17px, 2vw, 23px);
+      line-height: 1.35;
+      font-weight: 600;
+    }
+    .version {
+      grid-area: version;
+      justify-self: center;
+      display: inline-block;
+      background: #ffedaa;
+      color: #292929;
+      padding: 12px 30px;
+      border-radius: 22px;
+      font-weight: 800;
+      font-size: 23px;
+      margin: 22px 0 5px;
+    }
+    .release-date {
+      grid-area: date;
+      color: #555;
+      text-align: center;
+      font-size: 18px;
+      margin: 12px 0 18px;
+    }
+    .download {
+      grid-area: button;
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: #bd1717;
+      color: #fff;
+      text-decoration: none;
+      padding: 20px 18px;
+      border-radius: 17px;
+      font-size: clamp(18px, 2.4vw, 28px);
+      font-weight: 800;
+      margin: 8px 0;
+      transition: background .2s, transform .2s;
+    }
+    .download:hover { background: #941010; transform: translateY(-1px); }
+    .compat {
+      grid-area: compat;
+      text-align: center;
+      color: #555;
+      font-size: 18px;
+      margin: 16px 0 0;
+    }
+    .small { color: #777; font-size: 13px; text-align:center; }
+    .device-logo {
       width: 100%;
       height: 100%;
       object-fit: contain;
+      display: block;
     }
-
-    header h1 {
-      font-size: 32px;
-      margin: 10px 0;
+    /* Ilustración CSS de móvil y tableta */
+    .devices {
+      width: 100%;
+      height: 235px;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 12px;
     }
-
-    header p {
-      font-size: 17px;
-      margin: 12px 0 0;
+    .tablet {
+      width: 54%;
+      height: 220px;
+      background: #171717;
+      border: 7px solid #222;
+      border-radius: 18px;
+      padding: 8px;
+      box-shadow: 0 5px 9px rgba(0,0,0,.18);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      z-index: 1;
     }
-
-    main {
-      max-width: 850px;
-      margin: 35px auto;
-      padding: 0 20px;
+    .phone {
+      width: 29%;
+      height: 160px;
+      background: #171717;
+      border: 6px solid #222;
+      border-radius: 18px;
+      padding: 5px;
+      box-shadow: 0 5px 9px rgba(0,0,0,.18);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      margin-right: -22px;
+      margin-bottom: 0;
+      z-index: 2;
     }
-
-    .panel {
-      background: white;
-      padding: 30px;
-      border-radius: 14px;
-      box-shadow: 0 4px 18px rgba(0,0,0,0.08);
-      text-align: center;
-      margin-bottom: 25px;
-    }
-
-    h2 {
-      color: #8e1717;
-      margin-top: 0;
-    }
-
-    .version {
-      display: inline-block;
-      background: #f5ead2;
-      color: #725014;
-      padding: 9px 18px;
-      border-radius: 20px;
-      font-weight: bold;
-      margin: 12px 0 8px;
-    }
-
-    .release-date {
-      color: #777;
-      font-size: 14px;
-      margin: 5px 0 18px;
-    }
-
-    .download {
-      display: inline-block;
-      background: #8e1717;
-      color: white;
-      text-decoration: none;
-      padding: 17px 32px;
-      border-radius: 8px;
-      font-size: 19px;
-      font-weight: bold;
-      margin: 10px 0;
-      transition: background 0.2s;
-    }
-
-    .download:hover {
-      background: #681010;
-    }
-
-    .small {
-      color: #777;
-      font-size: 13px;
-    }
-
-    .instructions {
-      text-align: left;
-      line-height: 1.8;
-    }
-
-    .instructions h2 {
-      text-align: center;
-    }
-
-    .instructions li {
-      margin-bottom: 9px;
-    }
-
-    .updates {
-      background: #f8f1e4;
-      border-left: 4px solid #d5ad55;
-      border-radius: 6px;
-      padding: 22px;
-      line-height: 1.6;
-      margin-bottom: 25px;
-    }
-
-    .release-card {
-      text-align: left;
-      border: 1px solid #e5ded3;
-      border-radius: 10px;
-      padding: 20px;
-      margin-top: 18px;
+    .screen {
+      width: 100%;
+      height: 100%;
       background: #fff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
     }
-
-    .release-card h3 {
-      margin: 0 0 8px;
-      color: #8e1717;
-      font-size: 19px;
+    .screen img {
+      width: 92%;
+      height: 92%;
+      object-fit: contain;
     }
-
-    .release-card .date {
-      color: #777;
-      font-size: 13px;
-      margin-bottom: 12px;
+    /* Ilustración CSS de portátil Windows */
+    .laptop-wrap {
+      width: 100%;
+      max-width: 390px;
+      text-align: center;
     }
-
-    .release-card .notes {
-      white-space: pre-line;
-      line-height: 1.6;
-      font-size: 14px;
-      overflow-wrap: anywhere;
+    .laptop-screen {
+      width: 83%;
+      height: 190px;
+      margin: 0 auto;
+      border: 10px solid #252525;
+      border-bottom-width: 15px;
+      border-radius: 13px 13px 5px 5px;
+      background: linear-gradient(135deg,#079fe9,#0757bb);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow: 0 4px 8px rgba(0,0,0,.18);
+      position:relative;
     }
-
-    .release-download {
-      display: inline-block;
-      background: #8e1717;
-      color: white;
-      text-decoration: none;
-      padding: 11px 18px;
-      border-radius: 7px;
-      font-weight: bold;
-      margin-top: 12px;
+    .laptop-screen img {
+      width: 92px;
+      height: 92px;
+      object-fit: contain;
+      background:#fff;
+      border-radius: 18px;
+      padding: 3px;
     }
-
-    .release-download:hover {
-      background: #681010;
+    .windows-word {
+      color:#fff;
+      font-size:22px;
+      font-weight:600;
+      margin-left:10px;
     }
-
-    /* Identidad azul para la descarga del administrador de Windows */
-    #windows-admin h2 { color: #155e9a; }
+    .laptop-base {
+      width: 100%;
+      height: 17px;
+      margin: 0 auto;
+      background: linear-gradient(#cfd3d8,#858b93);
+      border-radius: 2px 2px 16px 16px;
+      clip-path: polygon(8% 0,92% 0,100% 100%,0 100%);
+    }
+    #windows-admin .description h2 { color:#1749a8; }
     #windows-admin .version {
-      background: #e4f1fb;
-      color: #155e9a;
+      background:#dceaff;
+      color:#173f91;
     }
-    #windows-admin .download {
-      background: #1769aa;
-    }
-    #windows-admin .download:hover {
-      background: #104c7d;
-    }
-
+    #windows-admin .download { background:#0752c7; }
+    #windows-admin .download:hover { background:#063e99; }
     .admin-contact {
-      margin-top: 20px;
+      margin: 20px 0 0;
       padding: 18px;
       background: #eef5fb;
       border: 1px solid #c9deef;
-      border-radius: 9px;
+      border-radius: 10px;
       line-height: 1.6;
+      text-align:center;
     }
-
-    .admin-contact h3 {
-      color: #155e9a;
-      margin: 0 0 8px;
+    .admin-contact h3 { color:#155e9a; margin:0 0 8px; }
+    .admin-contact p { margin:8px 0; font-size:14px; }
+    .admin-contact a { color:#155e9a; font-weight:bold; overflow-wrap:anywhere; }
+    .instructions, .updates, .history {
+      background:#fff;
+      border-radius:16px;
+      padding:26px;
+      margin:24px 0;
+      box-shadow:0 3px 14px rgba(0,0,0,.06);
+      line-height:1.7;
     }
-
-    .admin-contact p {
-      margin: 8px 0;
-      font-size: 14px;
+    .instructions h2, .updates h2, .history h2 { text-align:center; color:#a71919; }
+    .release-card {
+      text-align:left; border:1px solid #e5ded3; border-radius:10px;
+      padding:20px; margin-top:18px; background:#fff;
     }
-
-    .admin-contact a {
-      color: #155e9a;
-      font-weight: bold;
-      overflow-wrap: anywhere;
+    .release-card h3 { margin:0 0 8px; color:#8e1717; font-size:19px; }
+    .release-card .date { color:#777; font-size:13px; margin-bottom:12px; }
+    .release-card .notes { white-space:pre-line; line-height:1.6; font-size:14px; overflow-wrap:anywhere; }
+    .release-download {
+      display:inline-block; background:#8e1717; color:#fff; text-decoration:none;
+      padding:11px 18px; border-radius:7px; font-weight:bold; margin-top:12px;
     }
-
-    .loading {
-      color: #777;
-      font-size: 14px;
-    }
-
-    .error {
-      color: #9a3333;
-      font-size: 14px;
-    }
-
+    .loading { color:#777; font-size:14px; }
+    .error { color:#9a3333; font-size:14px; }
     footer {
-      background: #292929;
-      color: white;
-      text-align: center;
-      padding: 25px 15px;
-      margin-top: 45px;
-      font-size: 14px;
+      background:#292929; color:#fff; text-align:center; padding:25px 15px;
+      margin-top:40px; font-size:14px;
     }
-
-    @media (max-width: 600px) {
-      header {
-        padding: 24px 15px 32px;
+    @media (max-width: 700px) {
+      header { padding:28px 14px 30px; }
+      main { margin:20px auto; padding:0 12px; }
+      .download-panel {
+        grid-template-columns:1fr;
+        grid-template-areas:"visual" "description" "version" "date" "button" "compat";
+        padding:24px 18px;
+        row-gap:12px;
       }
-
-      header h1 {
-        font-size: 27px;
+      .visual {
+        border-right:0;
+        border-bottom:2px solid #e5e5e5;
+        min-height:210px;
+        padding:0 0 18px;
       }
-
-      .logo {
-        width: 90px;
-        height: 90px;
-      }
-
-      .panel {
-        padding: 23px 17px;
-      }
-
-      .download {
-        display: block;
-        padding: 17px 12px;
-      }
-
-      .release-card {
-        padding: 16px;
-      }
-
-      .release-download {
-        display: block;
-        text-align: center;
-      }
+      .devices { max-width:340px; height:205px; }
+      .tablet { height:190px; }
+      .phone { height:140px; }
+      .laptop-screen { height:170px; }
+      .description { text-align:center; padding:5px 0; }
+      .description h2 { font-size:29px; }
+      .description p { font-size:18px; }
+      .version { font-size:20px; margin-top:8px; }
+      .release-date { font-size:16px; }
+      .download { font-size:19px; padding:18px 12px; }
+      .compat { font-size:16px; }
+      .admin-contact { padding:15px; }
     }
   </style>
 </head>
@@ -269,83 +302,56 @@
 <body>
 
   <header>
-    <div class="logo">
-      <img src="logo-nuestras-fiestas.png"
-           alt="Logotipo de Nuestras Fiestas Taurinas">
-    </div>
-
     <h1>Nuestras Fiestas Taurinas</h1>
-    <p> Festejos taurinos de España en tu móvil</p>
+    <p>Festejos taurinos de España en tu móvil</p>
   </header>
 
   <main>
-
-    <section class="panel">
-      <h2>Descarga nuestra aplicación para móvil y tablet Android</h2>
-
-      <p>
-        Consulta los festejos taurinos de toda España,
-        organizados por comunidades autónomas,
-        provincias y localidades.
-      </p>
-
-      <div class="version" id="version">
-        Consultando versión...
+    <section class="download-panel" id="android-app">
+      <div class="visual">
+        <div class="devices" aria-label="Móvil y tableta Android">
+          <div class="phone"><div class="screen"><img src="logo-nuestras-fiestas.png" alt="Logotipo de Nuestras Fiestas Taurinas"></div></div>
+          <div class="tablet"><div class="screen"><img src="logo-nuestras-fiestas.png" alt="Logotipo de Nuestras Fiestas Taurinas"></div></div>
+        </div>
       </div>
-
-      <div class="release-date" id="releaseDate">
-        Consultando fecha de publicación...
+      <div class="description">
+        <h2>Descarga nuestra aplicación para móvil y tablet Android</h2>
+        <p>Consulta los festejos taurinos de toda España, organizados por comunidades autónomas, provincias y localidades.</p>
       </div>
-
-      <a class="download"
-         id="downloadButton"
-         href="#"
-         style="display:none">
-        ⬇ DESCARGAR APLICACIÓN
-      </a>
-
-      <p class="small">Compatible con dispositivos Android</p>
-      <p class="small">Descarga gratuita · Archivo APK</p>
+      <div class="version" id="version">Consultando versión...</div>
+      <div class="release-date" id="releaseDate">Consultando fecha de publicación...</div>
+      <a class="download" id="downloadButton" href="#" style="display:none">⬇ DESCARGAR APLICACIÓN ANDROID</a>
+      <p class="compat">Compatible con móviles y tablets Android.</p>
       <p id="downloadError" class="error"></p>
     </section>
 
-    <section class="panel" id="windows-admin">
-      <h2>Administrador para PC Windows</h2>
-
-      <p>
-        También puedes descargar Nuestras Fiestas Taurinas Admin
-        para gestionar los festejos desde un ordenador Windows.
-      </p>
-
+    <section class="download-panel" id="windows-admin">
+      <div class="visual">
+        <div class="laptop-wrap" aria-label="Portátil con Windows">
+          <div class="laptop-screen">
+            <img src="logo-nuestras-fiestas.png" alt="Logotipo de Nuestras Fiestas Taurinas">
+            <span class="windows-word">▦ Windows</span>
+          </div>
+          <div class="laptop-base"></div>
+        </div>
+      </div>
+      <div class="description">
+        <h2>Administrador para PC Windows</h2>
+        <p>Gestiona los festejos taurinos desde tu ordenador con Nuestras Fiestas Taurinas Admin.</p>
+      </div>
       <div class="version">Versión 1.0.1</div>
-
-      <p class="small">Compatible con Windows de 64 bits</p>
-
-      <a class="download"
-         href="https://github.com/garbencan/nuestras-fiestas-taurinas-admin/releases/latest/download/NuestrasFiestasTaurinasAdmin_Setup.exe">
-        ⬇ DESCARGAR ADMINISTRADOR PARA WINDOWS
-      </a>
-
-      <p class="small">
-        Instalador gratuito · 24,3 MB
-      </p>
-
+      <p class="release-date">Instalador para Windows de 64 bits</p>
+      <a class="download" href="https://github.com/garbencan/nuestras-fiestas-taurinas-admin/releases/latest/download/NuestrasFiestasTaurinasAdmin_Setup.exe">⬇ DESCARGAR ADMINISTRADOR WINDOWS</a>
+      <p class="compat">Compatible con ordenadores Windows.</p>
       <div class="admin-contact">
         <h3>¿Necesitas un usuario y contraseña?</h3>
-        <p>
-          Si quieres utilizar el administrador para Windows, ponte en contacto
-          con nosotros por correo electrónico. Te crearemos tu usuario y contraseña
-          de acceso.
-        </p>
-        <a href="mailto:mgcinformatico@hotmail.com">
-          mgcinformatico@hotmail.com
-        </a>
+        <p>Si quieres utilizar el administrador para Windows, ponte en contacto con nosotros por correo electrónico. Te crearemos tu usuario y contraseña de acceso.</p>
+        <a href="mailto:mgcinformatico@hotmail.com">mgcinformatico@hotmail.com</a>
       </div>
     </section>
 
-    <section class="panel instructions">
+    <section class="instructions">
       <h2>¿Cómo instalar la aplicación?</h2>
-
       <ol>
         <li>Pulsa el botón de descarga.</li>
         <li>Espera a que termine de descargarse el archivo APK.</li>
@@ -357,32 +363,16 @@
 
     <section class="updates">
       <h2>Actualizaciones</h2>
-
-      <p>
-        Aquí encontrarás las nuevas versiones de
-        Nuestras Fiestas Taurinas.
-      </p>
-
-      <p>
-        Consulta las novedades y descarga la versión que quieras
-        directamente desde nuestra página.
-      </p>
+      <p>Aquí encontrarás las nuevas versiones de Nuestras Fiestas Taurinas.</p>
+      <p>Consulta las novedades y descarga la versión que quieras directamente desde nuestra página.</p>
     </section>
 
-    <section class="panel">
+    <section class="history">
       <h2>Versiones disponibles</h2>
-
-      <p class="small">
-        Historial de versiones y novedades de la aplicación.
-      </p>
-
-      <div id="releaseList" class="loading">
-        Cargando versiones disponibles...
-      </div>
-
+      <p class="small">Historial de versiones y novedades de la aplicación.</p>
+      <div id="releaseList" class="loading">Cargando versiones disponibles...</div>
       <p id="historyError" class="error"></p>
     </section>
-
   </main>
 
   <footer>
